@@ -1,0 +1,42 @@
+# Environment variables
+.env
+
+# Local files
+.local/**
+local/**
+
+# Ignore logs in all directories except docs
+**/logs/
+!docs/logs/
+
+# Certificate files
+certs/
+*.pem
+*.pfx
+*.csr
+*.key
+*.crt
+*.p12
+
+# Build outputs
+publish/
+bin/
+obj/
+*.zip
+
+# .NET
+*.dll
+*.pdb
+*.cache
+*.user
+*.suo
+*.userprefs
+*.csproj.user
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Database files
+*.db
+*.db-shm
+*.db-wal

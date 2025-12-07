@@ -1,0 +1,28 @@
+{
+    "name": "Azure Dev Environment",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": "."
+    },
+    "remoteUser": "vscode",
+    "features": {
+        "ghcr.io/devcontainers/features/azure-cli:1": {
+            "installBicep": true
+        },
+        "ghcr.io/azure/azure-dev/azd:latest": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-azuretools.vscode-bicep",
+                "github.copilot",
+                "github.copilot-chat",
+                "ms-vscode.vscode-websearchforcopilot"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
+    "postCreateCommand": "az version && azd version && echo 'Please login to Azure using \"az login\" and \"azd auth login\" command.'"
+}
